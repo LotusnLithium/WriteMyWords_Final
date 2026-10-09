@@ -72,12 +72,26 @@ export default function Board() {
             </button>
           </div>
         )) : (
-          <div className="empty" style={{ gridColumn: '1 / -1' }}>
-            <h3>No open requests in this category</h3>
-            <p className="muted" style={{ marginTop: 6, fontSize: 14 }}>Try selecting "All" or browse other categories.</p>
-            <button className="btn btn-ghost btn-sm" style={{ marginTop: 14 }} onClick={() => setFilter('All')}>
-              Show All Requests
-            </button>
+          <div className="empty" style={{ gridColumn: '1 / -1', padding: '48px 20px', textAlign: 'center' }}>
+            {requests.length === 0 ? (
+              <>
+                <h3 style={{ fontSize: 18 }}>No open requests waiting right now</h3>
+                <p className="muted" style={{ marginTop: 6, fontSize: 14.5, maxWidth: 460, margin: '6px auto 0' }}>
+                  New student assignments and projects will appear here as soon as they are submitted.
+                </p>
+                <Link to="/post" className="btn btn-primary btn-sm" style={{ marginTop: 18, display: 'inline-flex' }}>
+                  Post an Assignment Request
+                </Link>
+              </>
+            ) : (
+              <>
+                <h3 style={{ fontSize: 18 }}>No open requests in this category</h3>
+                <p className="muted" style={{ marginTop: 6, fontSize: 14 }}>Try selecting "All" or browse other categories.</p>
+                <button className="btn btn-ghost btn-sm" style={{ marginTop: 14 }} onClick={() => setFilter('All')}>
+                  Show All Requests
+                </button>
+              </>
+            )}
           </div>
         )}
       </div>

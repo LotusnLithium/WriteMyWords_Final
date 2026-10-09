@@ -6,12 +6,6 @@ import {
 
 const AppContext = createContext(null);
 
-const seedRequests = [
-  { id: 'r1', title: 'Need help structuring a Marketing Research project', category: 'Research', subject: 'Research', academic_level: 'Undergraduate', budget_min: 800, budget_max: 1500, deadline: '3 days' },
-  { id: 'r2', title: 'Proofread a 12-page sociology literature review', category: 'Proofreading', subject: 'Proofreading', academic_level: 'Postgraduate', budget_min: 600, budget_max: 1000, deadline: '5 days' },
-  { id: 'r3', title: 'Guidance formatting citations for a business report', category: 'Formatting', subject: 'Formatting', academic_level: 'Undergraduate', budget_min: 400, budget_max: 700, deadline: '2 days' },
-];
-
 export function AppProvider({ children }) {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null); // { id, name, whatsapp, role }
@@ -26,7 +20,7 @@ export function AppProvider({ children }) {
     return null;
   });
   const [authLoading, setAuthLoading] = useState(true);
-  const [requests, setRequests] = useState(seedRequests);   // public board (open only)
+  const [requests, setRequests] = useState([]);             // public board (real open requests only)
   const [myRequests, setMyRequests] = useState([]);         // everything I posted or am helping with
   const [toasts, setToasts] = useState([]);
   const toastId = useRef(0);
@@ -84,7 +78,7 @@ export function AppProvider({ children }) {
 
   const refreshBoard = useCallback(async () => {
     const rows = await fetchOpenRequests();
-    if (rows && rows.length) setRequests(rows);
+    if (Array.isArray(rows)) setRequests(rows);
   }, []);
 
   const refreshMine = useCallback(async () => {
